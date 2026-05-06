@@ -2,4 +2,8 @@ target/
 dbt_packages/
 logs/
 .venv/
+.env
 *.json
+profiles.yml
+!.github/dbt/profiles.yml
+__pycache__/

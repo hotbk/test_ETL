@@ -1,0 +1,15 @@
+viet_project:
+  target: ci
+
+  outputs:
+    ci:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('DBT_GCP_PROJECT') }}"
+      dataset: "{{ env_var('DBT_DATASET') }}"
+      keyfile: "{{ env_var('DBT_KEYFILE') }}"
+      location: US
+      threads: 4
+      priority: interactive
+      job_execution_timeout_seconds: 300
+      job_retries: 1

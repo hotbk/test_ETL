@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "Customer dimension."
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_product
+    description: "Product dimension."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_sales
+    description: "Sales fact table containing completed orders only."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_id
+
+      - name: amount
+        tests:
+          - not_null
+  - name: fct_sales_incremental
+    description: "Incremental sales fact table."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+
+      - name: updated_at
+        tests:
+          - not_null

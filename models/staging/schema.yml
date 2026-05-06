@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned and standardized order data from raw.orders."
+    columns:
+      - name: order_id
+        description: "Unique order identifier."
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: "Customer identifier."
+        tests:
+          - not_null
+
+      - name: product_id
+        description: "Product identifier."
+        tests:
+          - not_null
+
+      - name: amount
+        description: "Order amount."
+        tests:
+          - not_null
+
+      - name: order_status
+        description: "Standardized order status."
+        tests:
+          - not_null
+          - accepted_values:
+             arguments:
+              values: ['completed', 'cancelled', 'pending']
+
+  - name: stg_customers
+    description: "Cleaned customer master data."
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_name
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: "Cleaned product master data."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        tests:
+          - not_null

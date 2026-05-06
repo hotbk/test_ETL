@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    database: gen-lang-client-0393689214
+    schema: raw
+    description: "Raw operational data loaded into BigQuery."
+    tables:
+      - name: orders
+        description: "Raw order transactions."
+      - name: customers
+        description: "Raw customer master data."
+      - name: products
+        description: "Raw product master data."
