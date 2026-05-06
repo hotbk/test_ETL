@@ -8,3 +8,4 @@ select
     date(o.created_at) as order_date
 from {{ ref('stg_orders') }} o
 where o.order_status = 'completed'
+-- test pull request CI
